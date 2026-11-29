@@ -1,0 +1,31 @@
+name: C++ unique lines
+
+on:
+  push:
+    branches:
+      - project/2026-11-29-unique-lines
+  pull_request:
+    paths:
+      - "projects/unique-lines/**"
+      - ".github/workflows/unique-lines.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/unique-lines
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic unique_lines.cpp main.cpp -o unique_lines
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic unique_lines.cpp unique_lines_test.cpp -o unique_lines_test
+      - name: Run tests and examples
+        run: |
+          ./unique_lines_test
+          ./unique_lines example.txt
+          ./unique_lines --ignore-case example.txt
