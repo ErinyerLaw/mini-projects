@@ -1,0 +1,30 @@
+name: C++ max subarray
+
+on:
+  push:
+    branches:
+      - project/2026-12-01-max-subarray
+  pull_request:
+    paths:
+      - "projects/max-subarray/**"
+      - ".github/workflows/max-subarray.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/max-subarray
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic max_subarray.cpp main.cpp -o max_subarray
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic max_subarray.cpp max_subarray_test.cpp -o max_subarray_test
+      - name: Run tests and example
+        run: |
+          ./max_subarray_test
+          ./max_subarray example.txt
