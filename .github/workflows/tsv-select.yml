@@ -1,0 +1,30 @@
+name: C++ TSV select
+
+on:
+  push:
+    branches:
+      - project/2026-12-03-tsv-select
+  pull_request:
+    paths:
+      - "projects/tsv-select/**"
+      - ".github/workflows/tsv-select.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/tsv-select
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic tsv_select.cpp main.cpp -o tsv_select
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic tsv_select.cpp tsv_select_test.cpp -o tsv_select_test
+      - name: Run tests and example
+        run: |
+          ./tsv_select_test
+          ./tsv_select example.tsv city name
