@@ -1,0 +1,32 @@
+name: C++ sliding window minimum
+
+on:
+  push:
+    branches:
+      - project/2026-12-11-sliding-window-minimum
+  pull_request:
+    paths:
+      - "projects/sliding-window-minimum/**"
+      - ".github/workflows/sliding-window-minimum.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/sliding-window-minimum
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic sliding_minimum.cpp main.cpp -o sliding_minimum
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic sliding_minimum.cpp sliding_minimum_test.cpp -o sliding_minimum_test
+      - name: Run tests and example
+        run: |
+          ./sliding_minimum_test
+          actual=$(./sliding_minimum 3 example.txt)
+          test "$actual" = "2 2 3 1"
+          printf '%s\n' "$actual"
