@@ -1,0 +1,5 @@
+start
+warning: disk
+info: retry
+error: failed
+info: recovered
