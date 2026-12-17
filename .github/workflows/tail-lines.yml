@@ -1,0 +1,32 @@
+name: C++ tail lines
+
+on:
+  push:
+    branches:
+      - project/2026-12-17-tail-lines
+  pull_request:
+    paths:
+      - "projects/tail-lines/**"
+      - ".github/workflows/tail-lines.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/tail-lines
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic tail_lines.cpp main.cpp -o tail_lines
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic tail_lines.cpp tail_lines_test.cpp -o tail_lines_test
+      - name: Run tests and example
+        run: |
+          ./tail_lines_test
+          ./tail_lines 3 example.txt > actual.txt
+          printf 'info: retry\nerror: failed\ninfo: recovered\n' > expected.txt
+          diff -u expected.txt actual.txt
