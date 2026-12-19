@@ -1,0 +1,32 @@
+name: C++ connected components
+
+on:
+  push:
+    branches:
+      - project/2026-12-19-connected-components
+  pull_request:
+    paths:
+      - "projects/connected-components/**"
+      - ".github/workflows/connected-components.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/connected-components
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic connected_components.cpp main.cpp -o connected_components
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic connected_components.cpp connected_components_test.cpp -o connected_components_test
+      - name: Run tests and example
+        run: |
+          ./connected_components_test
+          ./connected_components example.txt > actual.txt
+          printf '1 2 3\n4\n5 6\n' > expected.txt
+          diff -u expected.txt actual.txt
