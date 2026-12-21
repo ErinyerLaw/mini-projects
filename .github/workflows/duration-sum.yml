@@ -1,0 +1,32 @@
+name: C++ duration sum
+
+on:
+  push:
+    branches:
+      - project/2026-12-21-duration-sum
+  pull_request:
+    paths:
+      - "projects/duration-sum/**"
+      - ".github/workflows/duration-sum.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/duration-sum
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic duration_sum.cpp main.cpp -o duration_sum
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic duration_sum.cpp duration_sum_test.cpp -o duration_sum_test
+      - name: Run tests and example
+        run: |
+          ./duration_sum_test
+          actual=$(./duration_sum example.txt)
+          test "$actual" = "2:16:15"
+          printf '%s\n' "$actual"
