@@ -1,0 +1,32 @@
+name: C++ KMP search
+
+on:
+  push:
+    branches:
+      - project/2026-12-29-kmp-search
+  pull_request:
+    paths:
+      - "projects/kmp-search/**"
+      - ".github/workflows/kmp-search.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/kmp-search
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic kmp_search.cpp main.cpp -o kmp_search
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic kmp_search.cpp kmp_search_test.cpp -o kmp_search_test
+      - name: Run tests and example
+        run: |
+          ./kmp_search_test
+          ./kmp_search aba example.txt > actual.txt
+          printf '0\n2\n6\n8\n10\n' > expected.txt
+          diff -u expected.txt actual.txt
