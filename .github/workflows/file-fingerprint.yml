@@ -1,0 +1,32 @@
+name: C++ file fingerprint
+
+on:
+  push:
+    branches:
+      - project/2026-12-31-file-fingerprint
+  pull_request:
+    paths:
+      - "projects/file-fingerprint/**"
+      - ".github/workflows/file-fingerprint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/file-fingerprint
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build program
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic fnv1a.cpp main.cpp -o file_fingerprint
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -pedantic fnv1a.cpp fnv1a_test.cpp -o fnv1a_test
+      - name: Run tests and example
+        run: |
+          ./fnv1a_test
+          actual=$(./file_fingerprint example.txt)
+          test "$actual" = "a9bc80cca21f28b3"
+          printf '%s\n' "$actual"
